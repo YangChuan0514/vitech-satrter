@@ -37,7 +37,7 @@ export default defineConfig({
       imports: [
         // presets
         'vue',
-        AutoImportVueRouter,
+        'vue-router',
         '@vueuse/core'
       ],
     }),
@@ -45,11 +45,13 @@ export default defineConfig({
     Components({
       dts: true,
       resolvers: [ElementPlusResolver(), IconsResolver({
-        prefix: 'i',
+        prefix: 'icon',
+        enabledCollections: ['ep'],
       })],
     }),
     Icons({
       autoInstall: true,
+      compiler: "vue3",
     }),
     Layouts({
       layoutsDirs: 'src/layout',
